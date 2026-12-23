@@ -1,0 +1,20 @@
+name: Build Windows executable
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        shell: powershell
+        run: .\build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HyperWater2-Windows-x64
+          path: dist/HyperWater2.exe
+          if-no-files-found: error
